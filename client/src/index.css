@@ -1,0 +1,149 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* --- LIGHT MODE VARIABLES (Default) --- */
+  --gym-red: #E50914;       /* Vibrant Red for accents */
+  --gym-red-dark: #b20710;  /* Darker red for hovers */
+  --bg-main: #f3f4f6;       /* Light Gray background */
+  --bg-card: #ffffff;       /* White for cards */
+  --bg-input: #ffffff;      /* White input fields */
+  --border-dark: #e5e7eb;   /* Light gray borders */
+  --text-primary: #111827;  /* Dark text */
+  --text-secondary: #6b7280; /* Gray text */
+}
+
+/* --- DARK MODE VARIABLES --- */
+.dark {
+  --gym-red: #E50914;
+  --gym-red-dark: #b20710;
+  --bg-main: #000000;
+  --bg-card: #121212;
+  --bg-input: #1a1a1a;
+  --border-dark: #333333;
+  --text-primary: #ffffff;
+  --text-secondary: #a3a3a3;
+}
+
+body {
+  background-color: var(--bg-main);
+  color: var(--text-primary);
+  font-family: 'Inter', sans-serif;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+/* --- DARK SCROLLBARS (Only in Dark Mode or Custom) --- */
+/* For consistent UI, we can keep scrollbars dark or adapt them. 
+   Let's adapt them slightly for light mode via variables if needed, 
+   but usually custom scrollbars are fine to keep dark-ish or neutral. */
+::-webkit-scrollbar {
+  width: 8px;
+  background: var(--bg-main);
+}
+::-webkit-scrollbar-thumb {
+  background: #9ca3af; /* Neutral gray */
+  border-radius: 4px;
+}
+.dark ::-webkit-scrollbar-thumb {
+  background: #444;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--gym-red);
+}
+
+/* =========================================
+   GLOBAL COLOR FORCED OVERRIDES
+   (The "Scorched Earth" Policy - SCOPED TO DARK MODE)
+   These rules ensure that if any legacy component uses 'bg-white',
+   it gets forced to dark in dark mode.
+========================================= */
+
+/* 1. Force White backgrounds to turn Dark */
+.dark .bg-white, .dark .bg-gray-50, .dark .bg-gray-100 {
+  background-color: var(--bg-card) !important;
+  color: var(--text-primary) !important;
+  border-color: var(--border-dark) !important;
+}
+
+/* 2. Force Inputs/Selects to be Dark */
+.dark input, .dark select, .dark textarea {
+  background-color: var(--bg-input) !important;
+  color: var(--text-primary) !important;
+  border: 1px solid var(--border-dark) !important;
+}
+input:focus, select:focus, textarea:focus {
+  outline: none !important;
+  border-color: var(--gym-red) !important;
+  box-shadow: 0 0 0 3px rgba(229, 9, 20, 0.2) !important;
+}
+
+/* 3. MAP ALL OLD COLORS TO RED/BLACK SCHEME (SCOPED TO DARK) */
+
+/* Blue -> Red */
+.dark .bg-blue-500, .dark .bg-blue-600, .dark .bg-blue-100, .dark .bg-blue-50 { background-color: var(--gym-red) !important; color: white !important; }
+.dark .text-blue-500, .dark .text-blue-600, .dark .text-blue-700 { color: var(--gym-red) !important; }
+.dark .border-blue-500, .dark .border-blue-600, .dark .border-blue-100 { border-color: var(--gym-red) !important; }
+.dark .hover\:bg-blue-600:hover, .dark .hover\:bg-blue-700:hover { background-color: var(--gym-red-dark) !important; }
+
+/* Green -> Red */
+.dark .bg-green-500, .dark .bg-green-600, .dark .bg-green-100, .dark .bg-green-50 { background-color: var(--bg-card) !important; border: 1px solid var(--gym-red); color: white !important; }
+.dark .text-green-500, .dark .text-green-600, .dark .text-green-700 { color: var(--gym-red) !important; }
+.dark .border-green-500 { border-color: var(--gym-red) !important; }
+
+/* Purple -> Red */
+.dark .bg-purple-500, .dark .bg-purple-600, .dark .bg-purple-100, .dark .bg-purple-50 { background-color: var(--gym-red) !important; color: white !important; }
+.dark .text-purple-500, .dark .text-purple-600, .dark .text-purple-700 { color: var(--gym-red) !important; }
+.dark .border-purple-500 { border-color: var(--gym-red) !important; }
+
+/* Yellow/Orange -> Red */
+.dark .bg-yellow-500, .dark .bg-yellow-100, .dark .bg-yellow-50, .dark .bg-orange-500, .dark .bg-orange-100 { background-color: var(--bg-card) !important; border: 1px solid var(--gym-red); }
+.dark .text-yellow-600, .dark .text-yellow-700, .dark .text-orange-500, .dark .text-orange-700 { color: var(--gym-red) !important; }
+.dark .border-yellow-500, .dark .border-orange-500 { border-color: var(--gym-red) !important; }
+
+/* Red rules can stay global as Red is the primary brand color in both modes, 
+   but we might want to check contrast in light mode. For now, keep as is. */
+.bg-red-500, .bg-red-600 { background-color: var(--gym-red) !important; }
+.text-red-500, .text-red-600 { color: var(--gym-red) !important; }
+.border-red-500, .border-red-600 { border-color: var(--gym-red) !important; }
+
+/* Tables specifically */
+.dark tbody tr:hover {
+  background-color: #1a1a1a !important; /* Dark hover state */
+}
+tbody tr:hover {
+    background-color: #f9fafb; /* Light hover state */
+}
+td, th {
+  border-color: var(--border-dark) !important;
+}
+
+/* Styling the Sidebar Scrollbar */
+.custom-sidebar-scrollbar::-webkit-scrollbar {
+  width: 6px;
+}
+
+.custom-sidebar-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.custom-sidebar-scrollbar::-webkit-scrollbar-thumb {
+  background: #d1d5db; /* Light mode default */
+  border-radius: 10px;
+}
+.dark .custom-sidebar-scrollbar::-webkit-scrollbar-thumb {
+  background: #222;
+}
+
+.custom-sidebar-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: #E50914; /* Red highlight on hover */
+}
+
+/* Firefox Support */
+.custom-sidebar-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: #d1d5db transparent;
+}
+.dark .custom-sidebar-scrollbar {
+  scrollbar-color: #222 transparent;
+}
